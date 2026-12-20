@@ -1,16 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Transformer</title>
   </head>
-  <body id=''>
+  <body>
     <h1>hi</h1>
-    <input id='inp'>
+    <input id="inp" type="text" placeholder="Type here...">
     <p id="res"></p>
-    <button id='bg'>click me</button>
-    <script src='index.js'></script>
+    <button id="bg">click me</button>
+
+    <script>
+      const bg = document.getElementById("bg");
+      const inp = document.getElementById("inp");
+      const res = document.getElementById("res");
+
+      bg.addEventListener("click", () => {
+        try {
+          res.textContent = transformString(inp.value);
+        } catch (e) {
+          res.textContent = e.message;
+        }
+      });
+
+      function transformString(str) {
+        return str
+          .split(/(?=[A-Z])/)
+          .map((part) =>
+            part
+              .split("")
+              .reverse()
+              .join("")
+              .replace(/[a-z]/gi, (ch) => {
+                const code = ch.charCodeAt(0);
+                const base = code >= 97 ? 97 : 65;
+                return String.fromCharCode(((code - base) ^ 1) + base);
+              })
+          )
+          .join("");
+      }
+    </script>
   </body>
 </html>
