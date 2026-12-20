@@ -3,11 +3,20 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>String Transformer</title>
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+      body{
+        background-color:#1e1e1e;
+        color: white;
+        display:flex;
+        align-items:center;
+      }
+    </style>
   </head>
   <body>
     <h1>hi</h1>
-    <input id="inp" type="text" placeholder="Type here...">
+    <input id="inp">
     <p id="res"></p>
     <button id="bg">click me</button>
 
@@ -26,18 +35,28 @@
 
       function transformString(str) {
         return str
-          .split(/(?=[A-Z])/)
-          .map((part) =>
-            part
-              .split("")
-              .reverse()
-              .join("")
-              .replace(/[a-z]/gi, (ch) => {
-                const code = ch.charCodeAt(0);
-                const base = code >= 97 ? 97 : 65;
-                return String.fromCharCode(((code - base) ^ 1) + base);
-              })
-          )
+          .trim()
+          .split(/\s+/) // \s = whitespace flag/class, + = one or more
+          .map((word) => {
+            const encrypted = word
+              .split(/(?=[A-Z])/)
+              .map((part) =>
+                part
+                  .split("")
+                  .reverse()
+                  .join("")
+                  .replace(/[a-z]/gi, (ch) => {
+                    const code = ch.charCodeAt(0);
+                    const base = code >= 97 ? 97 : 65;
+                    return String.fromCharCode(((code - base) ^ 1) + base);
+                  })
+              )
+              .join("");
+
+            return encrypted
+              ? encrypted[0].toUpperCase() + encrypted.slice(1)
+              : "";
+          })
           .join("");
       }
     </script>
