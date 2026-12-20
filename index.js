@@ -3,7 +3,10 @@ const inp = document.getElementById ('inp');
 const res = document.getElementById ('res');
 
 bg.addEventListener("click",()=>
-    res.innerHTML = transformString(inp.value);
+    try{
+    let theRes=transformString(inp.value);
+    res.innerHTML = theRes;
+    }catch(e){res.innerHTML = e.message}
   )
 
 const pairMap = new Map([
